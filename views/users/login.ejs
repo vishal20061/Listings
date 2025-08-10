@@ -1,0 +1,23 @@
+<%- layout("layouts/boilerplate.ejs") %>
+<h1 class="userHeading">Login on Wanderlust</h1>
+<form action="/login" method="post" class="User">
+  <div>
+    <label for="email" class="labelUser">Username : </label>
+    <input
+      type="text"
+      placeholder="Enter Username"
+      id="username"
+      name="username"
+    />
+  </div>
+  <div>
+    <label for="password" class="labelUser">Password : </label>
+    <input
+      type="password"
+      placeholder="Password"
+      id="Password"
+      name="password"
+    />
+  </div>
+  <button class="submitUser">Login</button>
+</form>

@@ -1,0 +1,88 @@
+<%- layout("layouts/boilerplate.ejs") %>
+<div id="filters">
+  <div class="filter">
+    <a href="/filter/trending">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/rooms">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>rooms</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/mountainCity">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Mountain city</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/swimingPool">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>swiming pool</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/castle">
+    <div><i class="fa-solid fa-place-of-worship"></i></div>
+    <p>castle</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/mountains">
+    <div><i class="fa-solid fa-mountain"></i></div>
+    <p>Mountains</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/camping">
+    <div><i class="fa-solid fa-campground"></i></div>
+    <p>Camping</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/farms">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>farms</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/arctic">
+    <div><i class="fa-solid fa-snowflake"></i></div>
+    <p>Arctic</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/domes">
+    <div><i class="fa-solid fa-igloo"></i></div>
+    <p>Domes</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/playGames">
+    <div><i class="fa-solid fa-gamepad"></i></div>
+    <p>Play games</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/filter/boatHome">
+    <div><i class="fa-solid fa-sailboat"></i></div>
+    <p>boat home</p>
+    </a>
+  </div>
+</div>
+<div class="card-box">
+  <% for(let listing of allListing){ %>
+  <a href="/listings/<%=listing._id%>">
+    <div class="card">
+      <img src="<%= listing.image.url%>" />
+      <ul>
+        <li><%= listing.title %></li>
+        <li><%= listing.price.toLocaleString("en-In")%> / night</li>
+      </ul>
+    </div>
+  </a>
+  <% } %>
+</div>

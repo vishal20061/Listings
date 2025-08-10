@@ -1,0 +1,45 @@
+<nav>
+  <div class="nav-top">
+    <div class="logo">
+      <a href="/listings" ><i class="fa-solid fa-compass"></i></a>
+    <ul>
+      <li>
+        <a href="/listings">Explore</a>
+      </li>
+    </ul>
+    </div>
+    <form action="/search" method="post">
+    <div class="search">
+      <input type="text" placeholder="Search listings" id="search" name="searchKeyword" required>
+      <button id="search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i><span class="search-hide">Search</span></button>
+    </div>
+  </form>
+    <div class="userLogin">
+      <ul>
+    <li>
+        <a href="/listings/new">New Listings</a>
+      </li>
+    <% if (!currUser) { %>
+    <li><a href="/signup">SignUp</a></li>
+    <li><a href="/login">Login</a></li>
+  <% } %>
+
+  <% if (currUser) { %>
+    <li><a href="/logOut">Log out</a></li>
+  <% } %>
+</ul>
+</div>
+<li class="bar"><i class="fa-solid fa-bars"></i></li>
+</div>
+<div class="nav-down" id="nav-down">
+  <ul>
+        <li><a href="/listings/new">New Listing</a></li>
+         <% if (!currUser) { %>
+        <li><a href="/signup">Sign up</a></li>
+        <li><a href="/login">Login</a></li>
+        <% } %>
+        <% if(currUser) {%>
+        <li><a href="/logOut">Log out</a></li>
+        <% } %>
+      </ul>
+</nav>

@@ -1,0 +1,113 @@
+<%- layout("layouts/boilerplate") %>
+<body>
+  <h1 class="newHeading">Create a new Listing</h1>
+  <form
+    action="/listings"
+    method="post"
+    class="NewForm"
+    enctype="multipart/form-data"
+  >
+    <label for="title"
+      >Title :<input
+        type="text"
+        placeholder="title"
+        name="title"
+        spellcheck="false"
+        required
+    /></label>
+
+    <label for="image"
+      >Upload image :<input
+        type="file"
+        name="image"
+        spellcheck="false"
+        required
+    /></label>
+
+    <label for="description"
+      >Description :
+      <textarea
+        name="description"
+        id="description"
+        placeholder="Enter description"
+        spellcheck="false"
+        required
+      ></textarea>
+    </label>
+
+    <div class="price">
+      <label for="price"
+        >Price :<input
+          type="number"
+          placeholder="price"
+          name="price"
+          spellcheck="false"
+          required
+      /></label>
+
+      <label for="country">
+        Country :
+        <input
+          type="text"
+          placeholder="country"
+          name="country"
+          spellcheck="false"
+          id="country"
+          required
+      /></label>
+    </div>
+
+    <label for="location"
+      >Location :<input
+        type="text"
+        placeholder="locatio"
+        name="location"
+        spellcheck="false"
+        id="address"
+        required
+    /></label>
+
+    <div class="category">
+      choose Category : 
+      <div class="category-options">
+        <label for="trending"
+          >Trending:<input type="checkbox" value="trending" id="trending" name="options[]"
+        /></label>
+        <label for="rooms"
+          >rooms<input type="checkbox" value="rooms" id="rooms" name="options[]"
+        /></label>
+        <label for="mountainCity"
+          >mountain-City<input type="checkbox" value="mountain-city" id="mountainCity" name="options[]"
+        /></label>
+        <label for="swimingPool"
+          >swiming-pool<input type="checkbox" value="swiming-pool" id="swimingPool" name="options[]"
+        /></label>
+        <label for="castle"
+          >castle<input type="checkbox" value="castle" id="castle" name="options[]"
+        /></label>
+        <label for="mountain"
+          >mountain<input type="checkbox" value="mountain" id="mountain" name="options[]"
+        /></label>
+        <label for="camping"
+          >camping<input type="checkbox" value="camping" id="camping" name="options[]"
+        /></label>
+        <label for="farms"
+          >farms<input type="checkbox" value="farms" id="farms" name="options[]"
+        /></label>
+        <label for="arctic"
+          >arctic<input type="checkbox" value="arctic" id="arctic" name="options[]"
+        /></label>
+        <label for="domes"
+          >domes<input type="checkbox" value="domes" id="domes" name="options[]"
+        /></label>
+        <label for="playGames"
+          >play-Games<input type="checkbox" value="play-games" id="playGames" name="options[]"
+        /></label>
+        <label for="boatHome"
+          >boat-Home<input type="checkbox" value="boat-home" id="boatHome" name="options[]"
+        /></label>
+      </div>
+    </div>
+    <button class="newBtn">Submit</button>
+  </form>
+</body>

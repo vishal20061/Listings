@@ -1,0 +1,17 @@
+<%- layout("layouts/boilerplate.ejs") %>
+<h1 class="userHeading">Sign Up page</h1>
+<form action="/signup" method="post" class="User">
+  <div>
+  <label for="username" class="labelUser">Username : </label>
+  <input type="text" name="username" placeholder="Username" id="username" required>
+  </div>
+  <div>
+  <label for="email" class="labelUser" >Email : </label>
+  <input type="email" placeholder="abc@gmail.com" name="email" id="email" required>
+  </div>
+  <div>
+  <label for="password" class="labelUser">Password : </label>
+  <input type="password" placeholder="password" name="password" id="password" required>
+  </div>
+  <button class="submitUser">Sign Up</button>
+</form>

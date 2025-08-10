@@ -1,0 +1,141 @@
+<%- layout("layouts/boilerplate") %>
+<script>
+  const mapToken = "<%= process.env.MAP_API_KEY %>";
+  const latitude = "<%= list.latitude %>";
+  const longitude = "<%= list.longitude %>";
+  const loc = "<%= list.location %>";
+</script>
+
+<body class="show-body">
+  <h3 class="showHeading"><%=list.title%></h3>
+  <ul class="show-list">
+    <li><img src="<%= list.image.url %>" alt="" /></li>
+    <div class="info">
+      <li>Owned by : <em> <%= list.owner.username %> </em></li>
+      <li><%= list.description %></li>
+      <li>Price : &#x20B9; <%= list.price.toLocaleString("en-IN")%>/night</li>
+      <% if(list.options.length > 0){%>
+      <div class="options">
+        Category :
+        <li>[<%= list.options.join(" , ") %>]</li>
+      </div>
+      <% } %>
+      <li>Location : <%= list.location %></li>
+      <li>Country : <%= list.country %></li>
+      <% if(currUser && currUser._id.equals(list.owner._id)) { %>
+      <div class="forms">
+        <form action="/listings/<%=list._id%>/edit" class="edit">
+          <button class="edit">Edit</button>
+        </form>
+        <form
+          action="/listings/<%=list._id%>?_method=DELETE"
+          method="post"
+          class="delete"
+        >
+          <button class="delete">Delete</button>
+        </form>
+        <% } %>
+      </div>
+    </div>
+  </ul>
+  <% if(currUser){ %>
+  <div class="review">
+    <hr />
+    <h3 class="review-heading">Leave a Review</h3>
+    <form
+      action="/listings/<%=list._id%>/review"
+      class="review-form"
+      method="post"
+    >
+      <label for="rating" class="rating"
+        >Rating :
+        <fieldset class="starability-slot rating">
+          <input
+            type="radio"
+            min="1"
+            max="5"
+            id="no-rate rating"
+            class="input-no-rate"
+            name="review[rating]"
+            value="0"
+            checked
+            aria-label="No rating."
+          />
+          <input
+            type="radio"
+            id="first-rate1"
+            name="review[rating]"
+            value="1"
+          />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input
+            type="radio"
+            id="first-rate2"
+            name="review[rating]"
+            value="2"
+          />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input
+            type="radio"
+            id="first-rate3"
+            name="review[rating]"
+            value="3"
+          />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input
+            type="radio"
+            id="first-rate4"
+            name="review[rating]"
+            value="4"
+          />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input
+            type="radio"
+            id="first-rate5"
+            name="review[rating]"
+            value="5"
+          />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+      </label>
+
+      <label for="comment" class="comment"
+        >Comment :
+        <textarea
+          spellcheck="false"
+          name="review[comment]"
+          id="comment"
+          placeholder="Pleace Comment !"
+          required
+        ></textarea>
+      </label>
+      <button>Submit</button>
+    </form>
+  </div>
+  <% } %> <% if(list.review.length>0){%>
+  <h3 class="all-review">All Reviews</h3>
+  <div class="allReview">
+    <% for(review of list.review){%>
+    <div class="review-card">
+      <div class="user-name">@<%= review.auther.username%></div>
+      <div class="review-comment"><%= review.comment %></div>
+      <p
+        class="starability-result review-rating"
+        data-rating="<%= review.rating%>"
+      ></p>
+      <% if (currUser && currUser._id.equals(review.auther._id)) { %>
+      <form
+        action="/listings/<%=list._id%>/review/<%=review._id%>?_method=DELETE"
+        method="post"
+      >
+        <button>Delete</button>
+      </form>
+      <%} %>
+    </div>
+    <% } %>
+  </div>
+  <% } %>
+  <div id="map"></div>
+</body>
+
+<script src="../js/map.js"></script>

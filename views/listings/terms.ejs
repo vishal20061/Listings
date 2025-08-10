@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms & Conditions | Wanderlust</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        background-color: #f5f7fa;
+        color: #333;
+      }
+      header {
+        background-color: #0d1b2a;
+        padding: 20px;
+        text-align: center;
+        position: sticky;
+        top: 0%;
+      }
+      h1,
+      h2 {
+        color: #ffb700;
+      }
+      h3 {
+        color: #334e68;
+      }
+      section {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px 0;
+      }
+      header h1 {
+        font-size: 3vmax;
+        margin: 0%;
+        margin-bottom: 0.2vw;
+      }
+      header p {
+        margin: 0%;
+        padding: 0%;
+        color: white;
+      }
+      footer {
+        color: white;
+        background-color: #0d1b2a;
+        padding: 20px;
+        text-align: center;
+      }
+      footer p {
+        margin: 0%;
+        color: white;
+      }
+      p {
+        color: #333333;
+      }
+      @media (max-width: 600px) {
+        body {
+          line-height: 1.2;
+        }
+        header {
+          padding: 12px;
+        }
+        section {
+          padding:2px 15px;
+        }
+        header h1 {
+          font-size:3vmax;
+          margin-bottom: 1.5vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Wanderlust</h1>
+      <p>Your Travel, Your Way</p>
+    </header>
+
+    <section>
+      <h2>Terms and Conditions</h2>
+      <p>
+        <strong>Effective Date:</strong> <%= effectiveDate || 'July 14, 2025' %>
+      </p>
+
+      <h3>1. Acceptance of Terms</h3>
+      <p>
+        By accessing or using the Wanderlust website (the “Site”) and services,
+        you agree to be bound by these Terms and Conditions and our Privacy
+        Policy. If you do not agree, please do not use our services.
+      </p>
+
+      <h3>2. Booking & Payments</h3>
+      <ul>
+        <li>
+          All bookings made through Wanderlust are subject to availability and
+          confirmation by the hotel.
+        </li>
+        <li>
+          You agree to provide accurate payment information. We accept major
+          credit/debit cards and secure online payment methods.
+        </li>
+        <li>
+          Wanderlust is not responsible for errors in pricing or hotel
+          information provided by third parties.
+        </li>
+      </ul>
+
+      <h3>3. Cancellations & Refunds</h3>
+      <ul>
+        <li>
+          Cancellation and refund policies vary per hotel. Please review the
+          specific policy before booking.
+        </li>
+        <li>Non-refundable bookings cannot be cancelled or changed.</li>
+        <li>
+          Refunds (if applicable) will be processed within 7–14 business days.
+        </li>
+      </ul>
+
+      <h3>4. User Responsibilities</h3>
+      <p>
+        You agree not to misuse the site, submit false information, or violate
+        any laws while using our services. Any fraudulent activity will result
+        in cancellation of bookings and possible legal action.
+      </p>
+
+      <h3>5. Hotel Responsibilities</h3>
+      <p>
+        Hotels listed are responsible for providing services as described.
+        Wanderlust is not liable for dissatisfaction caused by the hotel’s
+        service, cleanliness, amenities, or policies.
+      </p>
+
+      <h3>6. Liability Disclaimer</h3>
+      <p>
+        Wanderlust acts as a booking intermediary. We are not liable for delays,
+        cancellations, or losses caused by hotels or third-party vendors. We do
+        not guarantee uninterrupted or error-free access to the website.
+      </p>
+
+      <h3>7. Intellectual Property</h3>
+      <p>
+        All content on this site—including logos, text, graphics, and
+        software—is the property of Wanderlust or its licensors and is protected
+        by copyright laws.
+      </p>
+
+      <h3>8. Modifications</h3>
+      <p>
+        We reserve the right to update these Terms at any time without prior
+        notice. Continued use of the website constitutes your agreement to the
+        new terms.
+      </p>
+
+      <h3>9. Contact Us</h3>
+      <p>
+        If you have any questions about these Terms, please contact us at:
+        <br />
+        📧 <a href="mailto:support@wanderlust.com">support@wanderlust.com</a>
+        <br />
+        📞 +91-XXXXXXXXXX
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        &copy; <%= new Date().getFullYear() %> Wanderlust. All rights reserved.
+      </p>
+    </footer>
+  </body>
+</html>
